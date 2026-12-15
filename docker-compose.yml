@@ -1,0 +1,37 @@
+# Isolated CVE-2026-123158 lab.
+#
+# Isolation model: both containers sit on a dedicated bridge network
+# (sshole_labnet) and their sshd ports are published on 127.0.0.1 ONLY —
+# nothing is reachable from outside the host, all exploitation traffic
+# stays inside the lab. Containers run unprivileged, without volume
+# mounts, and hold no secrets beyond the fake lab accounts.
+#
+#   vulnerable sshd -> 127.0.0.1:2222
+#   patched    sshd -> 127.0.0.1:2223
+
+name: sshole-lab
+
+services:
+  vulnerable:
+    build: ./vulnerable
+    image: sshole-vulnerable:latest
+    container_name: sshole-vulnerable
+    ports:
+      - "127.0.0.1:2222:22"
+    networks:
+      - labnet
+    restart: "no"
+
+  patched:
+    build: ./patched
+    image: sshole-patched:latest
+    container_name: sshole-patched
+    ports:
+      - "127.0.0.1:2223:22"
+    networks:
+      - labnet
+    restart: "no"
+
+networks:
+  labnet:
+    name: sshole_labnet
