@@ -1,0 +1,18 @@
+2026-12-16T00:25:22.121825640Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:22.129691603Z Postponed publickey for donor from 127.0.0.1 port 36094 ssh2 [preauth]
+2026-12-16T00:25:22.136714569Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:22.157149470Z Accepted publickey for donor from 127.0.0.1 port 36094 ssh2: ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww
+2026-12-16T00:25:22.194535290Z User child is on pid 195
+2026-12-16T00:25:22.246146039Z Connection closed by 127.0.0.1 port 36094
+2026-12-16T00:25:22.246428038Z Close session: user donor from 127.0.0.1 port 36094 id 0
+2026-12-16T00:25:22.252092011Z Transferred: sent 3368, received 3048 bytes
+2026-12-16T00:25:22.252365009Z Closing connection to 127.0.0.1 port 36094
+2026-12-16T00:25:23.105843893Z Connection from 127.0.0.1 port 36096 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:25:23.311656899Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:23.315331882Z Postponed publickey for donor from 127.0.0.1 port 36096 ssh2 [preauth]
+2026-12-16T00:25:23.325304834Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:23.342595750Z Accepted publickey for donor from 127.0.0.1 port 36096 ssh2: ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww
+2026-12-16T00:25:23.356704682Z User child is on pid 205
+2026-12-16T00:25:23.406199443Z Starting session: command for donor from 127.0.0.1 port 36096 id 0
+2026-12-16T00:25:23.427697340Z Received disconnect from 127.0.0.1 port 36096:11: disconnected by user
+2026-12-16T00:25:23.434237308Z Disconnected from user donor 127.0.0.1 port 36096

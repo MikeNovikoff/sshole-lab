@@ -1,0 +1,44 @@
+path	role
+.gitignore	Excludes disposable client private keys and the local Python environment
+README.md	Project entry point and link to the combined report
+docker-compose.hardened.yml	Separate hardened service, mount, privilege and network declarations
+docker-compose.yml	Unchanged vulnerable and patched service definitions
+docs/REPORT_NOTES.md	Original team write-up; its comparison and isolation claims need the report qualifications
+docs/SECURITY_ANALYSIS.md	Combined assessment, command-output review, setup and demonstration plan
+evidence/security-analysis/ARTIFACT_INVENTORY.tsv	Complete path inventory of tracked and non-ignored project artifacts at review time
+evidence/security-analysis/README.md	Index and explanation of saved evidence
+evidence/security-analysis/SHA256SUMS	Original review-time manifest for 26 fixed evidence and implementation files
+evidence/security-analysis/inspection-20261215T224949Z.txt	Raw student terminal recording of local commands and their outputs
+evidence/security-analysis/known_hosts	Public host keys for local baseline SSH ports 2222 and 2223
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-after.client.log	SSH client output for authorized-after
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-after.server.log	SSH server events for authorized-after
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-before.client.log	SSH client output for authorized-before
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-before.server.log	SSH server events for authorized-before
+evidence/security-analysis/regression-20261216T002348Z-11447/cleanup.log	Disposable regression client removal confirmation
+evidence/security-analysis/regression-20261216T002348Z-11447/client-id.txt	Docker ID of the disposable regression client
+evidence/security-analysis/regression-20261216T002348Z-11447/direct-forwarding.client.log	SSH client output for direct-forwarding
+evidence/security-analysis/regression-20261216T002348Z-11447/direct-forwarding.server.log	SSH server events for direct-forwarding
+evidence/security-analysis/regression-20261216T002348Z-11447/effective-config.txt	Parsed hardened sshd settings
+evidence/security-analysis/regression-20261216T002348Z-11447/environment.txt	UTC run time and exact patched/hardened image IDs
+evidence/security-analysis/regression-20261216T002348Z-11447/password-disabled.client.log	SSH client output for password-disabled
+evidence/security-analysis/regression-20261216T002348Z-11447/password-disabled.server.log	SSH server events for password-disabled
+evidence/security-analysis/regression-20261216T002348Z-11447/remote-forwarding.client.log	SSH client output for remote-forwarding
+evidence/security-analysis/regression-20261216T002348Z-11447/remote-forwarding.server.log	SSH server events for remote-forwarding
+evidence/security-analysis/regression-20261216T002348Z-11447/results.tsv	Per-case verdicts and SSH exit codes
+evidence/security-analysis/regression-20261216T002348Z-11447/root-denied.client.log	SSH client output for root-denied
+evidence/security-analysis/regression-20261216T002348Z-11447/root-denied.server.log	SSH server events for root-denied
+evidence/security-analysis/regression-20261216T002348Z-11447/unauthorized-key.client.log	SSH client output for unauthorized-key
+evidence/security-analysis/regression-20261216T002348Z-11447/unauthorized-key.server.log	SSH server events for unauthorized-key
+evidence/security-analysis/regression-20261216T002348Z-11447/victim-denied.client.log	SSH client output for victim-denied
+evidence/security-analysis/regression-20261216T002348Z-11447/victim-denied.server.log	SSH server events for victim-denied
+evidence/security-analysis/review-checks.txt	Saved stdout, stderr and exit codes for 11 file-review commands, plus a pattern scan
+evidence/test-run-20261215-093655.log	Original team package inventory, PoC outcomes, controls and server events
+hardening/donor.pub	Public donor identity used in the regression run
+hardening/sshd_config	Separate defensive SSH policy
+patched/Dockerfile	Original patched image and lab account provisioning
+poc/exploit.py	Existing team PoC, unchanged and not rerun by this review
+poc/repro_ssh.sh	Existing stock-client PoC, unchanged; copied-script hashes recorded
+poc/requirements.txt	Original PoC dependency requirement
+tests/run_tests.sh	Original team test driver for the baseline evidence
+tests/security_regression.sh	Defensive regression commands, result checks and cleanup
+vulnerable/Dockerfile	Original vulnerable image and lab account provisioning

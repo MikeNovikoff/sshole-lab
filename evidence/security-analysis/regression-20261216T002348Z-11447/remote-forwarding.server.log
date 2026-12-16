@@ -1,0 +1,10 @@
+2026-12-16T00:25:21.926397583Z Connection from 127.0.0.1 port 36094 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:25:22.121825640Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:22.129691603Z Postponed publickey for donor from 127.0.0.1 port 36094 ssh2 [preauth]
+2026-12-16T00:25:22.136714569Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:22.157149470Z Accepted publickey for donor from 127.0.0.1 port 36094 ssh2: ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww
+2026-12-16T00:25:22.194535290Z User child is on pid 195
+2026-12-16T00:25:22.246146039Z Connection closed by 127.0.0.1 port 36094
+2026-12-16T00:25:22.246428038Z Close session: user donor from 127.0.0.1 port 36094 id 0
+2026-12-16T00:25:22.252092011Z Transferred: sent 3368, received 3048 bytes
+2026-12-16T00:25:22.252365009Z Closing connection to 127.0.0.1 port 36094

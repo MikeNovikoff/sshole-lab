@@ -1,0 +1,4 @@
+2026-12-16T00:24:59.266106921Z Connection from 127.0.0.1 port 33616 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:24:59.460095986Z User root from 127.0.0.1 not allowed because not listed in AllowUsers
+2026-12-16T00:24:59.485505863Z Connection closed by invalid user root 127.0.0.1 port 33616 [preauth]
+2026-12-16T00:24:59.499794794Z srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication

@@ -1,9 +1,15 @@
 # CVE-2026-123158 ("SSHole") — Reproduction & Exploitation Lab
 
-Isolated Docker lab reproducing the OpenSSH password authentication
+Local Docker lab reproducing the OpenSSH password authentication
 bypass **CVE-2026-123158** ("SSHole", CVSS 3.1 **8.1 High**,
 CWE-394, disclosed 2026-11-05, CISA KEV) with a custom Python PoC,
 a boundary test matrix, and a patched environment for A/B comparison.
+
+The [Security Analysis report](docs/SECURITY_ANALYSIS.md) combines the
+assessment, repository evidence, setup instructions, demonstration plan,
+and submission review. The separate hardened configuration passed eight
+regression checks. The report also explains the limits of the original
+isolation and one-variable comparison claims.
 
 > **Legal disclaimer.** Everything in this repository is for educational
 > purposes and authorized coursework only. Run it against the containers
@@ -98,10 +104,16 @@ uid=1001(victim) gid=1001(victim) groups=1001(victim)
 ## Isolation model
 
 Both containers run on a dedicated bridge network (`sshole_labnet`),
-unprivileged, without volume mounts, and their sshd ports are published
-on **127.0.0.1 only** — exploitation traffic never leaves the host, and
-nothing in the lab holds real credentials. `docker compose down -v`
-removes all traces.
+without privileged mode or volume mounts. Their SSH ports are published
+on **127.0.0.1 only**. This limits access through the published ports;
+the ordinary bridge still permits outbound traffic. The SSH daemon runs
+as root inside each container. Accounts use disposable lab credentials.
+`docker compose down -v` removes that project's containers, networks, and
+managed volumes, but keeps images, repository files, and saved evidence.
+
+The separate hardened project uses an internal network and no published
+host port. Its test client shares the server's network namespace. See the
+[security assessment](docs/SECURITY_ANALYSIS.md) for the scope of these controls.
 
 ## Mitigation (verified in this lab)
 
@@ -112,9 +124,11 @@ removes all traces.
    blocks the attack but is not a fix.
 3. Lock unused accounts with `!` (`passwd -l`), not `*`.
 
-The patched container in this lab proves #1: identical provisioning and
-config, only the openssh package version differs, and every bypass
-attempt in the matrix is rejected (see `evidence/`).
+The patched container rejected the recorded bypass cases while still
+accepting legitimate donor authentication (see `evidence/`). The images
+also differ in Alpine and library versions, so this is not a one-variable
+comparison. The official Alpine advisory separately confirms the package
+revision that contains the fix.
 
 ## References
 

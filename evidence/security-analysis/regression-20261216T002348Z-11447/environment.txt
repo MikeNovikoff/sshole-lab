@@ -1,0 +1,3 @@
+Wed Dec 16 00:23:49 UTC 2026
+/sshole-patched sha256:999bae350eba7ce8beb4dc45b5d9dcf2ec6409f4aa742d4afc47e359a4f24729
+/sshole-hardened sha256:999bae350eba7ce8beb4dc45b5d9dcf2ec6409f4aa742d4afc47e359a4f24729

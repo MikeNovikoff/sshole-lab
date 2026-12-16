@@ -1,0 +1,39 @@
+name: sshole-hardening
+
+services:
+  hardened:
+    image: sshole-patched:security-analysis-base
+    pull_policy: never
+    container_name: sshole-hardened
+    volumes:
+      - type: bind
+        source: ./hardening
+        target: /run/lab-hardening
+        read_only: true
+        bind:
+          create_host_path: false
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - hardened_labnet
+    restart: "no"
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        mkdir -p /etc/ssh/authorized_keys
+        cp /run/lab-hardening/donor.pub /etc/ssh/authorized_keys/donor
+        chown root:root /etc/ssh/authorized_keys /etc/ssh/authorized_keys/donor
+        chmod 755 /etc/ssh/authorized_keys
+        chmod 644 /etc/ssh/authorized_keys/donor
+
+        if [ ! -f /etc/ssh/hardened_host_ed25519_key ]; then
+          ssh-keygen -q -t ed25519 -N '' -f /etc/ssh/hardened_host_ed25519_key
+        fi
+
+        /usr/sbin/sshd -t -f /run/lab-hardening/sshd_config
+        exec /usr/sbin/sshd -D -e -f /run/lab-hardening/sshd_config
+
+networks:
+  hardened_labnet:
+    internal: true

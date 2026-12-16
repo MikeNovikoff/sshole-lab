@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Disposable lab client keys
+.lab-keys/

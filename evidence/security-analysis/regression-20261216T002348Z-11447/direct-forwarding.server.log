@@ -1,0 +1,10 @@
+2026-12-16T00:25:20.597970993Z Connection from 127.0.0.1 port 36086 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:25:20.780689112Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:20.816708937Z Postponed publickey for donor from 127.0.0.1 port 36086 ssh2 [preauth]
+2026-12-16T00:25:20.835652846Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:25:20.856681745Z Accepted publickey for donor from 127.0.0.1 port 36086 ssh2: ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww
+2026-12-16T00:25:20.887618596Z User child is on pid 186
+2026-12-16T00:25:20.896465553Z refused local port forward: originator 127.0.0.1 port 65535, target 127.0.0.1 port 22
+2026-12-16T00:25:20.942425332Z Connection closed by 127.0.0.1 port 36086
+2026-12-16T00:25:20.947765306Z Transferred: sent 3312, received 3036 bytes
+2026-12-16T00:25:20.948009305Z Closing connection to 127.0.0.1 port 36086

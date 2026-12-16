@@ -1,0 +1,9 @@
+2026-12-16T00:23:53.720837183Z Connection from 127.0.0.1 port 58098 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:23:53.917216236Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:23:53.925167197Z Postponed publickey for donor from 127.0.0.1 port 58098 ssh2 [preauth]
+2026-12-16T00:23:53.928938179Z Accepted key ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww found at /etc/ssh/authorized_keys/donor:1
+2026-12-16T00:23:53.947413089Z Accepted publickey for donor from 127.0.0.1 port 58098 ssh2: ED25519 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww
+2026-12-16T00:23:53.964169009Z User child is on pid 125
+2026-12-16T00:23:54.014850764Z Starting session: command for donor from 127.0.0.1 port 58098 id 0
+2026-12-16T00:23:54.037104657Z Received disconnect from 127.0.0.1 port 58098:11: disconnected by user
+2026-12-16T00:23:54.039056647Z Disconnected from user donor 127.0.0.1 port 58098

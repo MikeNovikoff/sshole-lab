@@ -1,0 +1,115 @@
+Security Analysis document review checks
+UTC: 2026-12-16T00:40:54.866680+00:00
+These checks inspect files. They do not repeat SSH tests or start Docker workloads.
+
+$ git rev-parse HEAD
+stdout:
+6ae739197cd95f21a971ce39d3f576222e2f9d80
+stderr:
+(empty)
+exit_code: 0
+
+$ git diff --exit-code 6ae739197cd95f21a971ce39d3f576222e2f9d80 -- docker-compose.yml vulnerable/Dockerfile patched/Dockerfile poc tests/run_tests.sh docs/REPORT_NOTES.md evidence/test-run-20261215-093655.log
+stdout:
+(empty)
+stderr:
+(empty)
+exit_code: 0
+
+$ git check-ignore .lab-keys/donor_ed25519
+stdout:
+.lab-keys/donor_ed25519
+stderr:
+(empty)
+exit_code: 0
+
+$ git ls-files .lab-keys
+stdout:
+(empty)
+stderr:
+(empty)
+exit_code: 0
+
+$ ssh-keygen -lf evidence/security-analysis/known_hosts
+stdout:
+256 SHA256:a/kKjYKXB5PVPU4UexLEk5PC/O1v1aEkKAijIX200ro [127.0.0.1]:2223 (ED25519)
+256 SHA256:PSy6h07cVidl8welGYcuRfsNDWcztHfjIOUBBs8It+A [127.0.0.1]:2222 (ED25519)
+stderr:
+(empty)
+exit_code: 0
+
+$ ssh-keygen -lf hardening/donor.pub
+stdout:
+256 SHA256:K637fAqT//C7Cq5TGQGlW8l2nTmbx+O1FztZiXt9Iww sshole-lab-donor (ED25519)
+stderr:
+(empty)
+exit_code: 0
+
+$ shasum -a 256 poc/exploit.py poc/repro_ssh.sh tests/security_regression.sh
+stdout:
+9de670b8ce6d73afc7d019db4264c1ad5bbea0dab4969ecde52ff47e5c36d045  poc/exploit.py
+117deb508f070c368bcd75519d46a04f619dc43d7789df7b7952add4bafd357e  poc/repro_ssh.sh
+0ca7068ad773ac5f443bc74cc4943ab267c89f5e83bcb33c0e16d290e6f70e57  tests/security_regression.sh
+stderr:
+(empty)
+exit_code: 0
+
+$ bash -n tests/security_regression.sh
+stdout:
+(empty)
+stderr:
+(empty)
+exit_code: 0
+
+$ docker --context lima-sshole-x86 compose -f docker-compose.hardened.yml config --quiet
+stdout:
+(empty)
+stderr:
+(empty)
+exit_code: 0
+
+$ git diff --check
+stdout:
+(empty)
+stderr:
+(empty)
+exit_code: 0
+
+$ shasum -a 256 -c evidence/security-analysis/SHA256SUMS
+stdout:
+docker-compose.hardened.yml: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-after.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-after.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-before.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/authorized-before.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/cleanup.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/client-id.txt: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/direct-forwarding.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/direct-forwarding.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/effective-config.txt: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/environment.txt: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/password-disabled.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/password-disabled.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/remote-forwarding.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/remote-forwarding.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/results.tsv: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/root-denied.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/root-denied.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/unauthorized-key.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/unauthorized-key.server.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/victim-denied.client.log: OK
+evidence/security-analysis/regression-20261216T002348Z-11447/victim-denied.server.log: OK
+evidence/test-run-20261215-093655.log: OK
+hardening/donor.pub: OK
+hardening/sshd_config: OK
+tests/security_regression.sh: OK
+stderr:
+(empty)
+exit_code: 0
+
+Check: pattern scan of tracked and non-ignored files
+Method: private key header markers, common cloud/API token prefixes, SHA-512 crypt hashes
+Private key marker matches: []
+Common credential token matches: []
+Files containing SHA-512 crypt hashes: ['evidence/test-run-20261215-093655.log']
+Scope limit: pattern matching cannot prove that every possible secret is absent

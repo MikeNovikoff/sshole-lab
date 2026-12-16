@@ -1,0 +1,4 @@
+2026-12-16T00:23:56.035465014Z Connection from 127.0.0.1 port 58106 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:23:56.220606121Z Failed publickey for donor from 127.0.0.1 port 58106 ssh2: ED25519 SHA256:fFJGABzi67VszIW1Azs9pv+hVyGxDlgkkW9EnQJBJh8
+2026-12-16T00:23:56.228095085Z Connection closed by authenticating user donor 127.0.0.1 port 58106 [preauth]
+2026-12-16T00:23:56.243502011Z srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 5 seconds for penalty: failed authentication

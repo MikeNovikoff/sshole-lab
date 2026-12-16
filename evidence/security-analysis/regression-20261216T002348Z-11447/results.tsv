@@ -1,0 +1,9 @@
+test	result	exit_code
+authorized-before	PASS	0
+unauthorized-key	PASS	255
+password-disabled	PASS	255
+victim-denied	PASS	255
+root-denied	PASS	255
+direct-forwarding	PASS	255
+remote-forwarding	PASS	255
+authorized-after	PASS	0

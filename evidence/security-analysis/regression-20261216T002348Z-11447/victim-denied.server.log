@@ -1,0 +1,4 @@
+2026-12-16T00:24:38.110376000Z Connection from 127.0.0.1 port 37764 on 127.0.0.1 port 22 rdomain ""
+2026-12-16T00:24:38.301574077Z User victim from 127.0.0.1 not allowed because not listed in AllowUsers
+2026-12-16T00:24:38.326934955Z Connection closed by invalid user victim 127.0.0.1 port 37764 [preauth]
+2026-12-16T00:24:38.361750787Z srclimit_penalise: ipv4: new 127.0.0.1/32 deferred penalty of 1 seconds for penalty: connections without attempting authentication

@@ -1,0 +1,33 @@
+Port 22
+HostKey /etc/ssh/hardened_host_ed25519_key
+
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+StrictModes yes
+
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+HostbasedAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+AllowUsers donor
+
+DisableForwarding yes
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+X11Forwarding no
+PermitTunnel no
+PermitUserEnvironment no
+PermitUserRC no
+
+MaxAuthTries 3
+LoginGraceTime 30
+MaxSessions 2
+MaxStartups 5:30:10
+PerSourcePenalties yes
+
+LogLevel VERBOSE
+UseDNS no
+Subsystem sftp internal-sftp
